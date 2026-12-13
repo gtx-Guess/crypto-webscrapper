@@ -1,20 +1,34 @@
-This is a vue/fastapi webapp that scrapes data from a crypto website.
-The backend gets the data in raw html off the crypto site and then parses it into a useable format for my frontend.
-The front end makes a request to the fastapi server to get the data and display it in a table on the screen
+# Crypto Price Scraper
 
-## TO RUN LOCALLY
-You have to run the backend and frontend seperately currently.
+A small full-stack app that scrapes live cryptocurrency prices from [Forbes' crypto prices page](https://www.forbes.com/digital-assets/crypto-prices/) and shows them in a table.
 
-## FRONT END
-CD into crypto-vue and do an npm install
+- **Backend (`backend/`)**: Python. `web_scraper.py` downloads the page with `requests`, finds the price table with BeautifulSoup, and turns its header and top rows into clean data. `fast_api.py` serves it at `GET /get_crypto`.
+- **Frontend (`crypto-vue/`)**: Vue 3 + Vite. Loads the data with axios, renders the table, and has a **Refresh Crypto Data** button.
 
-After which you should be able to just run "npm run dev" that will run vite in dev mode
+Scrapers depend on the page they read: if Forbes changes its table markup, the selector in `web_scraper.py` needs updating.
 
-NOTE: IF your backend server isnt running properly (or at all) the page will only have the "Refresh Crypto Data" button on the screen
+## Run it locally
 
-## BACKEND
-CD into backend and do a pip install requirements.txt
+The backend and frontend run separately.
 
-After you have your packages you can run the following command: "python3 -m uvicorn fast_api:app --reload"
+**Backend**
 
-NOTE: Your python command may be different from python3, thats just how I have mine setup
+```bash
+cd backend
+pip install -r requirements.txt
+python3 -m uvicorn fast_api:app --reload
+```
+
+**Frontend**
+
+```bash
+cd crypto-vue
+npm install
+npm run dev
+```
+
+If the backend isn't running, the page shows only the refresh button.
+
+## Tech
+
+Python, FastAPI, requests, BeautifulSoup, Vue 3, Vite, axios.
